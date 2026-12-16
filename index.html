@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -70,10 +70,10 @@ h1 .l:hover{animation:wiggle .5s;color:var(--pink)}
 /* stories */
 .stories{display:flex;gap:26px;margin-bottom:28px;flex-wrap:wrap}
 .story{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:inherit;text-align:center;width:112px}
-.ring{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 8px;border-radius:50%;padding:4px;background:conic-gradient(var(--pink),var(--sun),var(--mint),var(--lilac),var(--pink));transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.ring{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 8px;border-radius:50%;padding:4px;background:none;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
 .story:hover .ring{transform:scale(1.1) rotate(8deg)}
-.story[aria-selected="true"] .ring{animation:spin 6s linear infinite}
-.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);border:4px solid var(--bg);font:700 1.7rem Fraunces,serif;font-style:normal;background:var(--surface)}
+.story[aria-selected="true"] .ring i{border-color:var(--pink)}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);border:3px solid var(--line);font:700 1.7rem Fraunces,serif;font-style:normal;background:var(--surface)}
 .story small{display:block;font-weight:700;line-height:1.25}
 .panel{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);animation:pop .45s both cubic-bezier(.3,1.5,.5,1)}
 .panel[hidden]{display:none}
@@ -91,8 +91,12 @@ h1 .l:hover{animation:wiggle .5s;color:var(--pink)}
 .card h3{font-size:1.6rem;margin-bottom:6px}
 .card .when{font-weight:700;margin-bottom:14px}
 .card p{margin:0}
-/* clickable project cards (added) */
-.card-link{display:block;text-decoration:none;color:inherit;border-radius:30px}
+/* small visit button inside project cards (added) */
+.card{display:flex;flex-direction:column}
+.visit-row{display:flex;justify-content:flex-end;margin-top:auto;padding-top:20px}
+.visit{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:2px solid #221d44;background:#fff;color:#221d44;font-size:.85rem;font-weight:700;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.visit:hover{transform:translateY(-3px) rotate(-2deg)}
+.visit svg{width:16px;height:16px;flex-shrink:0}
 
 /* skills */
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
@@ -199,22 +203,20 @@ footer small{display:block;margin-top:44px;color:var(--muted)}
   <h2>Personal projects</h2>
   <p class="lead">Two Instagram accounts of my own, one for ideas and one for art.</p>
   <div class="cards">
-    <!-- ===== PROJECT 1 LINK: replace the href below with your marketing Instagram link ===== -->
-    <a class="card-link" href="https://www.instagram.com/ayeshamalik.y/" target="_blank" rel="noopener">
     <article class="card a">
       <h3>Social Media Marketing & Content Creation</h3>
       <p class="when">Personal Instagram · 2026 – Present</p>
       <p>A professional presence on social media marketing, digital marketing, branding and content creation. I plan content themes and try creative formats to explain practical marketing ideas.</p>
+      <!-- ===== PROJECT 1 LINK: change the href below to your marketing Instagram link ===== -->
+      <div class="visit-row"><a class="visit" href="https://www.instagram.com/ayeshamalik.y/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Visit my account</a></div>
     </article>
-    </a>
-    <!-- ===== PROJECT 2 LINK: replace the href below with your art Instagram link ===== -->
-    <a class="card-link" href="https://www.instagram.com/hercreativeside_/" target="_blank" rel="noopener">
     <article class="card b">
       <h3>Creative Content & Visual Design</h3>
       <p class="when">Personal art Instagram · Ongoing</p>
       <p>A creative account with original artwork, photography and visual content. Posts and reels help me practice visual presentation and storytelling.</p>
+      <!-- ===== PROJECT 2 LINK: change the href below to your art Instagram link ===== -->
+      <div class="visit-row"><a class="visit" href="https://www.instagram.com/hercreativeside_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Visit my account</a></div>
     </article>
-    </a>
   </div>
 </div></section>
 
@@ -248,7 +250,7 @@ footer small{display:block;margin-top:44px;color:var(--muted)}
   <h2>Let’s make something people want to follow</h2>
   <div class="links">
     <!-- ===== SOCIAL / CONTACT LINKS: edit the href of each button below ===== -->
-    <a class="btn main" href="mailto:ayeshamalik4a1@gmail.com">ayeshamalik4a1@gmail.com</a>
+    <a class="btn main" href="mailto:ayeshamalik4a1@gmail.com">Email</a>
     <a class="btn" href="https://linkedin.com/in/ayeshamalik05" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/ayesha-105" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="tel:+923453035685">+92 345 3035685</a>
